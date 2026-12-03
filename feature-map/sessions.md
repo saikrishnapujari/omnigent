@@ -534,7 +534,13 @@ the header menu), and each place is a separate entry point.
   entered its end stages, and reopening clears that. Several end stages fold
   into one **Finished** strip that opens them together, cards in a cancelled
   stage are muted, and Editors change stages, end stages and their Done or
-  Cancelled outcomes from the project menu's **Edit stages**.
+  Cancelled outcomes from the project menu's **Edit stages**, which also sets
+  each stage's color and icon and, for the owner, the **Review stage**. Lane
+  headers show each stage's color, icon and, on hover, its instructions. Editors
+  drag a card to another lane to move it (the ticket's Stage picker stays the
+  keyboard way). **Collapse** shrinks a lane to a strip, remembered per project;
+  lanes that don't fit collapse from the right. Phones show one stage at a time
+  from tabs that remember the last one.
   On desktop personal project boards, dismiss the
   floating new-session composer with its toolbar **Close** control or Escape;
   dismissal returns to the board without starting a session. Phones use the

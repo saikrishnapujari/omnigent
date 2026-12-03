@@ -34,6 +34,7 @@ import { Link } from "@/lib/routing";
 import { ApiError } from "@/lib/sessionsApi";
 import { sessionUpdatesSocket } from "@/lib/sessionUpdatesSocket";
 import { SessionUpdatedLabel } from "@/shell/sessionRowMeta";
+import { StageIcon } from "./FactoryStageAppearance";
 import { FactoryTicketLayout } from "./FactoryTicketLayout";
 import { FactoryTicketActivity } from "./FactoryTicketActivity";
 
@@ -148,13 +149,19 @@ export function FactoryTicketPanel({
               onValueChange={(value) => changeStage.mutate(value)}
             >
               <SelectTrigger aria-label="Stage" size="sm" className="min-w-0 flex-1">
-                <SelectValue>{stage?.name ?? ticket.stage_id}</SelectValue>
+                <SelectValue>
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    <StageIcon stage={stage} />
+                    <span className="truncate">{stage?.name ?? ticket.stage_id}</span>
+                  </span>
+                </SelectValue>
               </SelectTrigger>
               <SelectContent position="popper" side="bottom" align="start">
                 {activeStages(stages).length > 0 && (
                   <SelectGroup>
                     {activeStages(stages).map((candidate) => (
                       <SelectItem key={candidate.id} value={candidate.id}>
+                        <StageIcon stage={candidate} />
                         {candidate.name}
                       </SelectItem>
                     ))}
@@ -165,6 +172,7 @@ export function FactoryTicketPanel({
                     <SelectLabel>Finish as</SelectLabel>
                     {endStages(stages).map((candidate) => (
                       <SelectItem key={candidate.id} value={candidate.id}>
+                        <StageIcon stage={candidate} />
                         {candidate.name}
                       </SelectItem>
                     ))}
@@ -173,7 +181,10 @@ export function FactoryTicketPanel({
               </SelectContent>
             </Select>
           ) : (
-            <Badge variant="outline">{stage?.name ?? ticket.stage_id}</Badge>
+            <Badge variant="outline">
+              <StageIcon stage={stage} />
+              {stage?.name ?? ticket.stage_id}
+            </Badge>
           )}
           {canEdit && reopenTo !== undefined && isEndStage(stages, stage) && (
             <Button
